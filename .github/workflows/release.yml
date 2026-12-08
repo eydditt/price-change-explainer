@@ -3,7 +3,7 @@ name: Verify Scenario 1 and build Windows installer
 on:
   push:
     branches: [main]
-    tags: [v1.0.0]
+    tags: [v1.0.1]
   workflow_dispatch:
 
 permissions:
@@ -17,10 +17,9 @@ jobs:
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12.13'
       - uses: astral-sh/setup-uv@v5
+      - name: Install pinned Python
+        run: uv python install 3.12.13
       - name: Verify source and offline regressions
         run: |
           uv sync --locked
@@ -41,7 +40,7 @@ jobs:
         run: |
           $target = Join-Path $env:RUNNER_TEMP 'PriceChangeExplainer'
           $reports = Join-Path $env:RUNNER_TEMP 'scenario1-smoke'
-          $installer = (Resolve-Path 'installer/output/PriceChangeExplainer-Setup-1.0.0.exe').Path
+          $installer = (Resolve-Path 'installer/output/PriceChangeExplainer-Setup-1.0.1.exe').Path
           $install = Start-Process $installer -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=`"$target`"" -WindowStyle Hidden -Wait -PassThru
           if ($install.ExitCode -ne 0) { throw "Installer failed: $($install.ExitCode)" }
           $app = Join-Path $target 'PriceChangeExplainer.exe'
@@ -53,8 +52,8 @@ jobs:
         with:
           name: scenario1-windows-installer
           path: |
-            installer/output/PriceChangeExplainer-Setup-1.0.0.exe
-            installer/output/PriceChangeExplainer-Setup-1.0.0.exe.sha256
+            installer/output/PriceChangeExplainer-Setup-1.0.1.exe
+            installer/output/PriceChangeExplainer-Setup-1.0.1.exe.sha256
           if-no-files-found: error
 
   release:
@@ -70,8 +69,8 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           files: |
-            PriceChangeExplainer-Setup-1.0.0.exe
-            PriceChangeExplainer-Setup-1.0.0.exe.sha256
+            PriceChangeExplainer-Setup-1.0.1.exe
+            PriceChangeExplainer-Setup-1.0.1.exe.sha256
           fail_on_unmatched_files: true
           body: |
             Windows x64 installer with the offline fictional sample.

@@ -1,5 +1,5 @@
 #define MyAppName "Price Change Explainer"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.0.1"
 #define MyAppPublisher "Price Change Explainer Project"
 #define MyAppExeName "PriceChangeExplainer.exe"
 

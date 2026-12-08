@@ -60,7 +60,7 @@ def main() -> int:
         alias_file = "config/vendor_aliases.csv"
         if (bundled / alias_file).read_bytes() != git("show", f":{alias_file}"):
             raise SystemExit("Packaged alias file differs from staged source.")
-        asset = ROOT / "installer/output/PriceChangeExplainer-Setup-1.0.0.exe"
+        asset = ROOT / "installer/output/PriceChangeExplainer-Setup-1.0.1.exe"
         with asset.open("rb") as handle:
             digest = hashlib.file_digest(handle, "sha256").hexdigest()
         expected = asset.with_suffix(".exe.sha256").read_text().split()[0]

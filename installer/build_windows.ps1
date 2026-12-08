@@ -56,8 +56,8 @@ if (-not $Iscc) {
 & $Iscc "installer\price-change-explainer.iss"
 if ($LASTEXITCODE -ne 0) { throw "Inno Setup compilation failed" }
 
-Write-Host "Installer output: installer\output\PriceChangeExplainer-Setup-1.0.0.exe"
+Write-Host "Installer output: installer\output\PriceChangeExplainer-Setup-1.0.1.exe"
 
-$Installer = "installer\output\PriceChangeExplainer-Setup-1.0.0.exe"
+$Installer = "installer\output\PriceChangeExplainer-Setup-1.0.1.exe"
 $Hash = (Get-FileHash -Algorithm SHA256 $Installer).Hash.ToLowerInvariant()
 "$Hash  $(Split-Path $Installer -Leaf)" | Set-Content -Encoding ascii "$Installer.sha256"
