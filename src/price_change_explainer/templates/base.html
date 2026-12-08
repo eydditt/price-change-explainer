@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Price Change Explainer{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}"></head>
+<body><header class="top"><div class="shell"><div class="brand">PRICE CHANGE EXPLAINER</div>
+<nav class="nav"><a href="{{ url_for('index') }}">Products</a><a href="{{ url_for('quality') }}">Data quality</a></nav></div></header>
+<main class="shell">{% block content %}{% endblock %}<div class="footer">Read-only procurement analysis · Source exports and workbooks are not modified</div></main></body></html>

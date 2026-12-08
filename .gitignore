@@ -1,0 +1,51 @@
+# Python and packaging
+__pycache__/
+*.py[oc]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+wheels/
+*.spec
+
+# Virtual environments and local configuration
+.venv/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+settings.json
+
+# Local generated data, reports, logs and source exports
+.data/
+*.log
+/exports/
+/company_files/
+backups/
+*.sqlite
+*.db
+legacy-sap-image.tar
+Capstone1_data_snapshot.zip
+Capstone1_student/
+*.zip
+*.rar
+*.tar
+
+# Installer outputs and release binaries
+installer/output/
+*.exe
+*.msi
+
+# Node artefacts are excluded defensively; Scenario 1 does not use Node
+node_modules/
+.nuxt/
+.output/
+
+# Temporary patch instructions and working overlays
+/APPLY_*.txt
+/COMPARISON_ENGINE_README.txt
+/SCENARIO1_STATUS.txt

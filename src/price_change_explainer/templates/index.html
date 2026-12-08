@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Products · Price Change Explainer{% endblock %}
+{% block content %}<h1>Product comparisons</h1><p class="muted">FY2025 old product costing compared with FY2026 SAP costed BOM.</p>
+{% if not reports_ready %}<div class="warning"><b>Comparison report not found.</b><p>Generate it from CMD first:</p><code>set CAPSTONE1_DATA_ROOT=..\Capstone1_student</code><br><code>uv run python scripts\comparison_report.py</code></div>
+{% else %}<div class="grid"><div class="panel"><div class="metric">{{ products|length }}</div><div class="metric-label">Products compared</div></div>
+<div class="panel"><div class="metric">{{ products|sum(attribute='components')|length if false else '—' }}</div><div class="metric-label">Component details available per product</div></div></div>
+<div class="panel table-wrap"><table><thead><tr><th>Product</th><th>FY2025 material cost</th><th>FY2026 material cost</th><th>Change</th><th>Movement</th><th></th></tr></thead><tbody>
+{% for p in products %}<tr><td><b>{{ p.product_id }}</b><br>{{ p.product_description }}</td><td>MYR {{ p.old_material_cost_myr }}</td><td>MYR {{ p.current_material_cost_myr }}</td>
+<td class="{% if p.delta_myr|string|float > 0 %}increase{% elif p.delta_myr|string|float < 0 %}decrease{% endif %}">MYR {{ p.delta_myr }}{% if p.change_percent is not none %}<br><small>{{ p.change_percent }}%</small>{% endif %}</td>
+<td><span class="pill">{{ 'INCREASE' if p.delta_myr|string|float > 0 else ('DECREASE' if p.delta_myr|string|float < 0 else 'UNCHANGED') }}</span></td><td><a class="button" href="{{ url_for('product_detail', product_id=p.product_id) }}">View comparison</a></td></tr>{% endfor %}
+</tbody></table></div>{% endif %}{% endblock %}

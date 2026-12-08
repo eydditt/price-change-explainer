@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}{{ product.product_id }} · Comparison{% endblock %}
+{% block content %}<p><a href="{{ url_for('index') }}">← All products</a></p><h1>{{ product.product_id }} · {{ product.product_description }}</h1>
+<div class="grid"><div class="panel"><div class="metric">MYR {{ product.old_material_cost_myr }}</div><div class="metric-label">FY2025 material cost</div></div>
+<div class="panel"><div class="metric">MYR {{ product.current_material_cost_myr }}</div><div class="metric-label">FY2026 material cost</div></div>
+<div class="panel"><div class="metric {% if product.delta_myr|string|float > 0 %}increase{% elif product.delta_myr|string|float < 0 %}decrease{% endif %}">MYR {{ product.delta_myr }}</div><div class="metric-label">Net material-cost change · {{ product.change_percent }}%</div></div></div>
+<section class="panel" id="ai-explanation" data-product-id="{{ product.product_id }}">
+  <h2>AI procurement explanation</h2>
+  <p class="muted">The AI explains the deterministic comparison. It cannot change SAP costs or invent missing supplier reasons.</p>
+  <button class="button" id="explain-button" type="button">Generate explanation</button>
+  <p id="explain-status" role="status" aria-live="polite"></p>
+  <div id="explain-result"></div>
+</section>
+<p><a class="button" href="{{ url_for('product_csv', product_id=product.product_id) }}">Export component report (CSV)</a></p>
+<div class="panel"><h2>Component breakdown</h2><div class="table-wrap"><table><thead><tr><th>Component</th><th>Movement</th><th>FY2025 cost</th><th>FY2026 cost</th><th>Change</th><th>Contribution</th><th></th></tr></thead><tbody>
+{% for c in components %}<tr><td><b>{{ c.component_id }}</b><br>{{ c.component_description }}<br><small class="muted">Item {{ c.item_number }}</small></td><td class="{{ c.movement|lower }}">{{ c.movement }}</td><td>MYR {{ c.old_extended_cost_myr or '—' }}</td><td>MYR {{ c.current_extended_cost_myr or '—' }}</td><td>MYR {{ c.delta_myr }}</td><td>{{ c.contribution_percent if c.contribution_percent is not none else '—' }}%</td><td><a href="{{ url_for('component_detail', product_id=product.product_id, component_id=c.component_id) }}">Evidence</a></td></tr>{% endfor %}
+</tbody></table></div></div>
+{% if product.warnings %}<div class="warning"><b>Comparison warnings</b><ul>{% for w in product.warnings %}<li>{{ w }}</li>{% endfor %}</ul></div>{% endif %}
+<script src="{{ url_for('static', filename='ai_explanation.js') }}" defer></script>
+{% endblock %}
