@@ -7,7 +7,11 @@
 | Private report generation | Twelve product reports and 598 quality findings. The updated classifier flags wording that states only a direction without giving a reason. Reports and the private alias file are kept locally. |
 | Lint | Ruff passed on source, tests, scripts, sample generator and launcher. |
 | Local Windows build | The bundled application and an Inno Setup installer were built. The bundled executable passed the sample report, product, component, quality, CSV and offline explanation smoke checks. |
-| Clean Windows acceptance | A separate clean Windows 10/11 desktop test and first-run screenshot are pending. |
+| Windows release v1.0.1 | GitHub Actions built and installed the package on a hosted Windows runner, passed the installed offline smoke test, and published the executable and checksum. |
+| First-run setup | The local bundled executable opened with an empty temporary profile, accepted fictional sample data and started the dashboard with the API key blank. The README screenshot shows the empty setup screen. |
+| Clean Windows acceptance | A separate interactive test on Windows 10/11 without developer tools, including uninstall, is pending. |
 | Live AI | The current release was tested offline. See the historical [two-model evaluation](evaluation.md). |
+
+The [Windows release job](https://github.com/eydditt/price-change-explainer/actions/runs/48189026425) recorded SHA-256 `1aedc75f7df1a98a2bcfea809e77543956d970d2b7f813bda3c6413a0be7ca28` for the GitHub installer. The local build has its own checksum.
 
 See the [installer acceptance steps](../installer/README.md) and [rubric traceability](../docs/RUBRIC_TRACEABILITY.md).

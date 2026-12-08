@@ -16,10 +16,12 @@ The prototype includes SAP and Excel parsing, vendor matching, component compari
 
 ## Install and use on Windows
 
-1. Download the Windows setup executable and matching SHA-256 file. [GitHub Releases](https://github.com/eydditt/price-change-explainer/releases)
+1. Download the Windows setup executable and matching SHA-256 file. [GitHub Releases](https://github.com/eydditt/price-change-explainer/releases/tag/v1.0.1)
 2. Install and open **Price Change Explainer**. The installer includes its own Python runtime.
 3. Select the folder containing `exports` and `company_files`, or choose **Use sample data**. Leave the API key empty to work offline. For optional AI, enter your provider's HTTPS endpoint, model and key, then choose **Test key**.
 4. Choose **Save and start**. Open a product, then a component to check supplier wording, workbook, sheet and row. Use **Data quality** to review warnings.
+
+![First-time setup with an empty API key](docs/first-run.jpg)
 
 See the [installer acceptance checklist](installer/README.md) and [verification record](submission/validation_report.md).
 
