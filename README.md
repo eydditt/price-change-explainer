@@ -77,7 +77,9 @@ First, have procurement review missing and ambiguous supplier reasons and mainta
 
 ## Demo video
 
-Deferred.
+Scenario 1 demonstration of the running application using the public sample dataset, with English explanatory subtitles. The explanation shown uses the deterministic offline fallback rather than a live AI request.
+
+https://github.com/user-attachments/assets/143009ac-4220-43a0-b18a-c2c30a11dd0c
 
 ## AI assistance
 
